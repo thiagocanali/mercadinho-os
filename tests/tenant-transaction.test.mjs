@@ -65,3 +65,36 @@ test('rejects non-UUID tenant identifier before acquiring connection', async () 
   }, 'tenant_01', async () => null), /must be a UUID/);
   assert.equal(connected, false);
 });
+
+test('discards connection when rollback fails and preserves operation error', async () => {
+  const original = new Error('operation failed');
+  const releases = [];
+  const pool = { connect: async () => ({
+    query: async sql => { if (sql === 'ROLLBACK') throw Error('connection lost'); },
+    release: flag => releases.push(flag),
+  }) };
+  await assert.rejects(withTenantTransaction(pool, '11111111-1111-4111-8111-111111111111', async () => { throw original; }), error => error === original);
+  assert.deepEqual(releases, [true]);
+});
+
+test('discards connection when BEGIN fails without running operation', async () => {
+  const releases = [];
+  let called = false;
+  const pool = { connect: async () => ({
+    query: async () => { throw Error('BEGIN failed'); },
+    release: flag => releases.push(flag),
+  }) };
+  await assert.rejects(withTenantTransaction(pool, '11111111-1111-4111-8111-111111111111', async () => { called = true; }), /BEGIN failed/);
+  assert.equal(called, false);
+  assert.deepEqual(releases, [true]);
+});
+
+test('reuses connection only after successful rollback', async () => {
+  const releases = [];
+  const pool = { connect: async () => ({
+    query: async () => {},
+    release: flag => releases.push(flag),
+  }) };
+  await assert.rejects(withTenantTransaction(pool, '11111111-1111-4111-8111-111111111111', async () => { throw Error('failed'); }), /failed/);
+  assert.deepEqual(releases, [undefined]);
+});
