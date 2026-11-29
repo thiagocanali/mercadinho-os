@@ -203,3 +203,8 @@ Isolamento entre estabelecimentos, consistência offline, requisitos fiscais, cu
 - Conexões com BEGIN ou ROLLBACK malsucedido são descartadas via release(true), conforme contrato node-postgres. Três testes unitários adicionais cobrem descarte e reutilização segura.
 - Teste SQL verifica ausência de privilégios de escrita excessivos em produtos, memberships e histórico de movimentos.
 - Nova CI pendente de confirmação; PR #2 permanece draft. Próximo: validar novo HEAD, revisar provisionamento de role backend e integração de identidade/revogação. Nenhuma alteração de produção.
+
+## Correção da CI e privilégios — 2026-11-29
+- Run 46301632176: validate aprovado (testes, typecheck, build); postgres-smoke falhou exclusivamente no novo bloco de permissões por delimitador SQL incorreto. Migrações, concorrência e RLS passaram.
+- Corrigidos delimitadores de abertura e fechamento; ampliada verificação de atributos da role, TRUNCATE/TRIGGER e acesso às tabelas de identidade/estabelecimentos. Nenhuma permissão de produção alterada.
+- Aguardando nova execução PostgreSQL; não considerar correção validada até resultado positivo. Próximo: provisionamento seguro e integração de identidade após CI.
