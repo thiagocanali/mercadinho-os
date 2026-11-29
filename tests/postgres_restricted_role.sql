@@ -1,7 +1,7 @@
 \set ON_ERROR_STOP on
 -- Run after postgres_rls.sql on the isolated PostgreSQL 16 CI database.
 -- Explicit privileges: no BYPASSRLS, no table ownership, no superuser.
-CREATE ROLE mercadinho_backend_test NOLOGIN NOBYPASSRLS;
+CREATE ROLE mercadinho_backend_test NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
 GRANT USAGE ON SCHEMA public TO mercadinho_backend_test;
 GRANT SELECT ON tenant_memberships TO mercadinho_backend_test;
 GRANT SELECT ON products TO mercadinho_backend_test;
@@ -12,9 +12,10 @@ GRANT EXECUTE ON FUNCTION post_stock_movement(uuid,uuid,uuid,text,text,bigint) T
 SET ROLE mercadinho_backend_test;
 DO $$
 BEGIN
-  IF has_table_privilege(current_user, 'tenant_memberships', 'INSERT,UPDATE,DELETE') OR
-     has_table_privilege(current_user, 'stock_movements', 'UPDATE,DELETE') OR
-     has_table_privilege(current_user, 'products', 'INSERT,UPDATE,DELETE') THEN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = current_user AND (rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR rolreplication OR rolcanlogin)) OR
+     has_table_privilege(current_user, 'tenant_memberships', 'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER') OR
+     has_table_privilege(current_user, 'stock_movements', 'UPDATE,DELETE,TRUNCATE,TRIGGER') OR
+     has_table_privilege(current_user, 'products', 'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER') THEN
     RAISE EXCEPTION 'backend role has excessive privileges';
   END IF;
 END $$;
