@@ -197,3 +197,9 @@ Isolamento entre estabelecimentos, consistência offline, requisitos fiscais, cu
 ## Instalação reprodutível na CI — 2026-11-23
 
 - Na PR #2, o `package-lock.json` foi gerado com `npm install --package-lock-only` e versionado. A CI usa `npm ci` e a etapa temporária de upload do lockfile foi removida.
+
+## Segurança transacional — 2026-11-29
+- Execução 44961599033 confirmada: jobs validate e postgres-smoke concluídos com sucesso no lote anterior.
+- Conexões com BEGIN ou ROLLBACK malsucedido são descartadas via release(true), conforme contrato node-postgres. Três testes unitários adicionais cobrem descarte e reutilização segura.
+- Teste SQL verifica ausência de privilégios de escrita excessivos em produtos, memberships e histórico de movimentos.
+- Nova CI pendente de confirmação; PR #2 permanece draft. Próximo: validar novo HEAD, revisar provisionamento de role backend e integração de identidade/revogação. Nenhuma alteração de produção.
