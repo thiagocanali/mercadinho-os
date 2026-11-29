@@ -20,6 +20,7 @@ export async function withTenantTransaction(pool, tenantId, operation) {
     throw new TypeError('invalid dedicated PostgreSQL connection');
   }
   let begun = false;
+  let discard = false;
   try {
     await client.query('BEGIN');
     begun = true;
@@ -30,10 +31,14 @@ export async function withTenantTransaction(pool, tenantId, operation) {
     return result;
   } catch (error) {
     if (begun) {
-      try { await client.query('ROLLBACK'); } catch { /* preserve original error */ }
+      try { await client.query('ROLLBACK'); } catch { discard = true; }
+    } else {
+      // BEGIN may have failed after the server received it.
+      discard = true;
     }
     throw error;
   } finally {
-    client.release();
+    // node-postgres release(true) destroys an unsafe pooled connection.
+    client.release(discard ? true : undefined);
   }
 }
