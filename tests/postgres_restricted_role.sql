@@ -10,6 +10,14 @@ GRANT SELECT, INSERT ON stock_movements TO mercadinho_backend_test;
 GRANT EXECUTE ON FUNCTION post_stock_movement(uuid,uuid,uuid,text,text,bigint) TO mercadinho_backend_test;
 
 SET ROLE mercadinho_backend_test;
+DO $
+BEGIN
+  IF has_table_privilege(current_user, 'tenant_memberships', 'INSERT,UPDATE,DELETE') OR
+     has_table_privilege(current_user, 'stock_movements', 'UPDATE,DELETE') OR
+     has_table_privilege(current_user, 'products', 'INSERT,UPDATE,DELETE') THEN
+    RAISE EXCEPTION 'backend role has excessive privileges';
+  END IF;
+END $;
 BEGIN;
 SELECT set_config('app.tenant_id','11111111-1111-4111-8111-111111111111',true);
 DO $$
