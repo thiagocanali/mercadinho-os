@@ -15,7 +15,10 @@ BEGIN
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = current_user AND (rolsuper OR rolbypassrls OR rolcreaterole OR rolcreatedb OR rolreplication OR rolcanlogin)) OR
      has_table_privilege(current_user, 'tenant_memberships', 'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER') OR
      has_table_privilege(current_user, 'stock_movements', 'UPDATE,DELETE,TRUNCATE,TRIGGER') OR
-     has_table_privilege(current_user, 'products', 'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER') THEN
+     has_table_privilege(current_user, 'products', 'INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER') OR
+     has_table_privilege(current_user, 'stock_balances', 'DELETE,TRUNCATE,TRIGGER') OR
+     has_table_privilege(current_user, 'app_users', 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER') OR
+     has_table_privilege(current_user, 'tenants', 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,TRIGGER') THEN
     RAISE EXCEPTION 'backend role has excessive privileges';
   END IF;
 END $$;
