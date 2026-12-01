@@ -70,6 +70,25 @@ BEGIN
   END;
 END $$;
 COMMIT;
+-- Rollback must clear transaction-local scope as reliably as commit.
+BEGIN;
+SELECT set_config('app.tenant_id','11111111-1111-4111-8111-111111111111',true);
+DO $
+BEGIN
+  IF (SELECT count(*) FROM products) <> 1 THEN
+    RAISE EXCEPTION 'tenant context missing before rollback';
+  END IF;
+END $;
+ROLLBACK;
+DO $
+BEGIN
+  IF (SELECT count(*) FROM products) <> 0 OR
+     (SELECT count(*) FROM tenant_memberships) <> 0 OR
+     (SELECT count(*) FROM stock_balances) <> 0 OR
+     (SELECT count(*) FROM stock_movements) <> 0 THEN
+    RAISE EXCEPTION 'tenant context leaked after rollback';
+  END IF;
+END $;
 BEGIN;
 SELECT set_config('app.tenant_id','22222222-2222-4222-8222-222222222222',true);
 DO $$

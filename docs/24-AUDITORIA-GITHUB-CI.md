@@ -47,3 +47,12 @@ No GitHub, consultar **Settings → Rules → Rulesets** e **Settings → Branch
 ## Instalação de dependências
 
 - O job `validate` usa `npm ci` com o `package-lock.json` versionado.
+
+## Lote 08 — auditoria complementar em 2026-12-01
+
+- HEAD inicial `4633ff092f4d43b4aef89e9c482874dce1c5f808`; GitHub Actions run `46302199131` confirmou **success** para `validate` e `postgres-smoke`, com testes de isolamento de quatro tabelas, operação de estoque e role sem BYPASSRLS. Link: https://github.com/thiagocanali/mercadinho-os/actions/runs/46302199131.
+- `0004_tenant_rls.sql` usa ENABLE/FORCE RLS e contexto de transação local, mas `app.tenant_id` **pode ser alterado por um cliente SQL**. Portanto um acesso SQL não confiável pode assumir outro tenant; não fornecer conexão direta ao navegador/cliente.
+- A role de teste ainda recebe `INSERT,UPDATE` em `stock_balances` e `INSERT` em `stock_movements` para executar a função **SECURITY INVOKER**. Se a conexão dessa role fosse exposta, operações diretas poderiam contornar as regras da função. Não reaproveitar estes grants em produção sem desenho de menor privilégio, rotina revisada (por exemplo, função SECURITY DEFINER com search_path e grants estreitos) e análise de ameaças. Nenhuma role real foi criada/modificada.
+- `hmac-session.mjs` verifica token HS256 assinado e claims; **não implementa** login, emissor, revogação ou rotação de sessão. Os testes não substituem um provedor de identidade real, CSRF/rate limit e proteção de transporte.
+- Novo cenário de teste SQL verifica que `ROLLBACK` também zera a configuração local de tenant. CI do commit deste lote precisa ser comprovada antes de marcar o cenário como aprovado.
+- Resultado: **não liberar endpoints, não configurar grants reais e não integrar esta PR draft** até autenticação confiável, revisão da superfície SQL e testes completos. Sem alterações remotas de banco, permissões ou automações.
