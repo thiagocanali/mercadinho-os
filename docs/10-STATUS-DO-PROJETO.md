@@ -208,3 +208,7 @@ Isolamento entre estabelecimentos, consistência offline, requisitos fiscais, cu
 - Run 46301632176: validate aprovado (testes, typecheck, build); postgres-smoke falhou exclusivamente no novo bloco de permissões por delimitador SQL incorreto. Migrações, concorrência e RLS passaram.
 - Corrigidos delimitadores de abertura e fechamento; ampliada verificação de atributos da role, TRUNCATE/TRIGGER e acesso às tabelas de identidade/estabelecimentos. Nenhuma permissão de produção alterada.
 - Aguardando nova execução PostgreSQL; não considerar correção validada até resultado positivo. Próximo: provisionamento seguro e integração de identidade após CI.
+
+## Escrita de estoque com privilégio mínimo
+
+A PR #2 versiona a migração 0005 com proprietário de função sem login e sujeito a FORCE RLS. O cenário restrito valida escrita pela função, replay idempotente, negação de escrita SQL direta, negação para caixa e acesso cruzado. Provisionamento da identidade do backend, emissor de sessão, revisão de segurança e homologação permanecem pendentes.
