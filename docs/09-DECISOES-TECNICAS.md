@@ -26,3 +26,9 @@ Cada ADR informa ID, estado, contexto, decisão, alternativas, consequências e 
 
 ## Processo
 Mudança relevante exige nova ADR, revisão das referências e comunicação explícita; nunca alterar silenciosamente. Ver `03-ARQUITETURA.md`.
+
+### Escrita de estoque por função com proprietário dedicado
+
+A migração 0005 transfere a função de estoque existente para um papel sem login, sem associação ao papel da aplicação e sujeito a FORCE RLS. O papel recebe apenas leitura da associação e os privilégios exigidos pelas operações da função. A função fixa o search_path e revoga EXECUTE de PUBLIC. O papel de runtime deve receber EXECUTE explícito e somente as leituras necessárias, sem grants de escrita nas tabelas de estoque. A implantação exige esquema public sem CREATE para papéis não confiáveis e migrador autorizado a criar e transferir ownership.
+
+A sessão e o ator ainda são verificados pelo backend de confiança. O contexto app.tenant_id é fornecido por transação e não autentica o usuário. Antes de implantar, validar a role efetiva com os grants e o emissor de sessão reais. Para rollback operacional, remover EXECUTE do papel de runtime e suspender chamadas de estoque até revisar as permissões. Reaplicar grants amplos reintroduziria o problema.
