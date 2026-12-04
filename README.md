@@ -15,7 +15,7 @@ Sistema de gestão **PLANEJADO** para mercadinhos de bairro: produtos, estoque, 
 
 **Essas peças não constituem PDV, API autenticada ou sistema homologado para o estabelecimento.** O contexto confiável precisa ser fornecido por autenticação real no servidor; guardas de domínio não substituem sessão, RLS ou grants adequados.
 
-Para revisão: [serviço de estoque](src/server/stock-service.mjs), [adapter SQL](src/server/postgres-stock-adapter.mjs), [testes](tests/) e [persistência](docs/22-PERSISTENCIA-TRANSACIONAL.md).
+Para revisão: [serviço de estoque](src/server/stock-service.mjs), [adapter SQL](src/server/postgres-stock-adapter.mjs), [testes do serviço](tests/stock-service.test.mjs) e [persistência](docs/22-PERSISTENCIA-TRANSACIONAL.md).
 
 A [PR #2](https://github.com/thiagocanali/mercadinho-os/pull/2) contém evolução em revisão. Verifique a branch e o SHA antes de interpretar resultados de CI.
 
