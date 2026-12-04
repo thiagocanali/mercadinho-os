@@ -1,9 +1,23 @@
 # Mercadinho OS
 
 > **Classificações:** **DEFINIDO** = decisão explicitamente estabelecida; **PLANEJADO** = intenção ainda não implementada; **A VALIDAR** = depende de levantamento, prova técnica ou avaliação especializada.
-> **Estado:** documentação inicial, não constitui evidência de implementação.
+> **Estado:** fundação técnica integrada; produto operacional ainda não concluído.
 
 Sistema de gestão **PLANEJADO** para mercadinhos de bairro: produtos, estoque, frente de caixa (PDV), operadores, relatórios e evolução para SaaS multiempresa. Primeiro alvo: um estabelecimento piloto próximo ao idealizador; requisitos ainda não validados com o responsável.
+
+## O que existe na main
+
+- Scaffold Nuxt e página institucional.
+- Domínio monetário com centavos inteiros e verificação de overflow.
+- Regras de estoque e autorização multiempresa.
+- Serviço server-only e adapters PostgreSQL parametrizados, com contratos de sessão e associação.
+- Migrations de persistência e função transacional de estoque, acompanhadas de testes.
+
+**Essas peças não constituem PDV, API autenticada ou sistema homologado para o estabelecimento.** O contexto confiável precisa ser fornecido por autenticação real no servidor; guardas de domínio não substituem sessão, RLS ou grants adequados.
+
+Para revisão: [serviço de estoque](src/server/stock-service.mjs), [adapter SQL](src/server/postgres-stock-adapter.mjs), [testes](tests/) e [persistência](docs/22-PERSISTENCIA-TRANSACIONAL.md).
+
+A [PR #2](https://github.com/thiagocanali/mercadinho-os/pull/2) contém evolução em revisão. Verifique a branch e o SHA antes de interpretar resultados de CI.
 
 ## Diretrizes
 - **DEFINIDO:** cloud first, sem depender do computador doméstico; segurança e separação entre estabelecimentos desde a fundação.
@@ -22,4 +36,4 @@ Sistema de gestão **PLANEJADO** para mercadinhos de bairro: produtos, estoque, 
 3. Fazer prova de compatibilidade técnica e custos.
 4. Só então aprovar escopo de MVP e iniciar implementação.
 
-**Não há funcionalidades declaradas implementadas nesta documentação.**
+A fundação técnica acima está presente no código integrado. Validação do piloto, autenticação operacional, integração hospedada e requisitos fiscais permanecem pendentes.

@@ -1,5 +1,10 @@
 # 10 — Status e fila de execução
 
+## Reconciliação de apresentação — 2026-12-04
+
+A main `0c5ff13` contém scaffold Nuxt, módulos de domínio, serviço server-only, adapters PostgreSQL parametrizados, migrations e testes. README e contexto foram corrigidos para não chamá-la de repositório exclusivamente documental. A PR #2 permanece distinta da main. Esta revisão não executou SQL ou homologação: autenticação real, integração operacional, permissões hospedadas, piloto e fiscal continuam pendentes. Próxima ação: revisar a PR documental e seguir os gates técnicos já existentes. Os registros abaixo são históricos; não representam necessariamente o estado atual de cada branch.
+
+
 **Atualizado:** 2026-11-15. **DEFINIDO:** documentação e diretrizes. **PLANEJADO:** implementação do produto. **A VALIDAR:** necessidades do piloto, fiscal e compatibilidade da stack.
 
 ## Estado verificado
