@@ -20,16 +20,21 @@ export async function withTenantTransaction(pool, tenantId, operation) {
     throw new TypeError('invalid dedicated PostgreSQL connection');
   }
   let begun = false;
+  let committing = false;
   let discard = false;
   try {
     await client.query('BEGIN');
     begun = true;
     await client.query("SELECT set_config('app.tenant_id', $1, true)", [tenantId]);
     const result = await operation(client);
+    committing = true;
     await client.query('COMMIT');
+    committing = false;
     begun = false;
     return result;
   } catch (error) {
+    // A failed COMMIT has an unknown outcome; never return this connection to the pool.
+    if (committing) discard = true;
     if (begun) {
       try { await client.query('ROLLBACK'); } catch { discard = true; }
     } else {

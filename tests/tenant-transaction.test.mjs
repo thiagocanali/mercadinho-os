@@ -45,17 +45,17 @@ test('releases malformed client with release method', async () => {
 });
 test('rolls back when commit fails and preserves error', async () => {
   const queries = [];
-  let released = false;
+  const releases = [];
   const pool = { connect: async () => ({
     query: async sql => {
       queries.push(sql);
       if (sql === 'COMMIT') throw Error('commit failed');
     },
-    release: () => { released = true; },
+    release: flag => releases.push(flag),
   }) };
   await assert.rejects(withTenantTransaction(pool, '11111111-1111-4111-8111-111111111111', async () => 'ok'), /commit failed/);
   assert.ok(queries.includes('ROLLBACK'));
-  assert.equal(released, true);
+  assert.deepEqual(releases, [true]);
 });
 
 test('rejects non-UUID tenant identifier before acquiring connection', async () => {
