@@ -52,7 +52,7 @@ jobs:
         run: python scripts/check_docs.py
       - uses: actions/setup-node@v4
         with:
-          node-version: '22.21.1'
+          node-version: '22.23.5'
       - name: Upgrade npm to avoid Arborist peer-resolution crash
         run: |
           npm install --global npm@11.6.0
