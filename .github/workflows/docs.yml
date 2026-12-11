@@ -14,6 +14,7 @@ on:
       - 'database/migrations/**'
       - 'tsconfig.json'
       - 'package.json'
+      - 'package-lock.json'
       - 'nuxt.config.ts'
       - 'app/**'
       - '.gitignore'
@@ -28,6 +29,7 @@ on:
       - 'src/**'
       - 'database/migrations/**'
       - 'package.json'
+      - 'package-lock.json'
       - 'tsconfig.json'
       - 'nuxt.config.ts'
       - 'app/**'
@@ -52,9 +54,13 @@ jobs:
         run: python scripts/check_docs.py
       - uses: actions/setup-node@v4
         with:
-          node-version: '22.21.1'
+          node-version: '22.23.5'
+      - name: Upgrade npm to avoid Arborist peer-resolution crash
+        run: |
+          npm install --global npm@11.6.0
+          npm --version
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Test domain logic
         run: npm test
       - name: Typecheck Nuxt
