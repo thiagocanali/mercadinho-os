@@ -17,7 +17,7 @@ Sistema de gestão **PLANEJADO** para mercadinhos de bairro: produtos, estoque, 
 
 Para revisão: [serviço de estoque](src/server/stock-service.mjs), [adapter SQL](src/server/postgres-stock-adapter.mjs), [testes do serviço](tests/stock-service.test.mjs) e [persistência](docs/22-PERSISTENCIA-TRANSACIONAL.md).
 
-A [PR #2](https://github.com/thiagocanali/mercadinho-os/pull/2) contém evolução em revisão. Verifique a branch e o SHA antes de interpretar resultados de CI.
+A [PR #2](https://github.com/thiagocanali/mercadinho-os/pull/2) foi integrada à `main` em 11/12/2026. Ela acrescenta políticas FORCE RLS e uma função transacional de escrita de estoque com papel dedicado. A integração não comprova autenticação real, configuração de grants, RLS hospedada ou homologação com dados do piloto.
 
 ## Diretrizes
 - **DEFINIDO:** cloud first, sem depender do computador doméstico; segurança e separação entre estabelecimentos desde a fundação.
