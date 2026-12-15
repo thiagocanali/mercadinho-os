@@ -20,3 +20,5 @@
 **Riscos:** indisponibilidade de internet/energia no piloto, custos de escala, inconsistência offline, falhas de isolamento e requisitos fiscais.
 
 Ver `docs/05-ROADMAP.md`, `docs/09-DECISOES-TECNICAS.md` e `docs/10-STATUS-DO-PROJETO.md`.
+
+A PR #2 foi integrada à main em 11/12/2026. A integração adiciona políticas FORCE RLS e uma função transacional de escrita de estoque com papel dedicado. Isso não configura autenticação nem grants de produção: emissor de sessão, associação usuário/tenant, role e permissões ainda precisam de homologação isolada antes de qualquer ativação.
