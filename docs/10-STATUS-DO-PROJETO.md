@@ -6,6 +6,14 @@ A PR #3 permanece aberta na branch documental. A CI do HEAD original `715efaf` p
 
 > O registro histórico abaixo contém checkpoints de 15/11/2026 e não representa sozinho o estado atual da `main`.
 
+## Atualização após a integração da PR #2 — 2026-12-15
+
+A `main` atual é `7ebbb5d` (merge da PR #2 em 11/12/2026). O código integrado inclui domínio monetário/estoque, serviço server-only, adapters PostgreSQL, migrations, FORCE RLS e função transacional de escrita de estoque com papel dedicado. Isso continua sendo uma fundação técnica: não comprova autenticação real, associação confiável de tenant, grants operacionais, RLS hospedada, PDV ou homologação do estabelecimento.
+
+A PR #3 permanece aberta na branch documental. A CI do HEAD original `715efaf` passou nos jobs `validate` e `postgres-smoke`, mas a branch ainda precisa ser reconciliada com a `main` atual e validada novamente. A atualização documental não deve alterar nem aplicar migrations em banco real. O emissor de sessão, a role restrita e os grants precisam de homologação isolada antes de qualquer ativação.
+
+> O registro histórico abaixo contém checkpoints de 15/11/2026 e não representa sozinho o estado atual da `main`.
+
 # 10 — Status e fila de execução
 
 **Atualizado:** 2026-11-15. **DEFINIDO:** documentação e diretrizes. **PLANEJADO:** implementação do produto. **A VALIDAR:** necessidades do piloto, fiscal e compatibilidade da stack.
