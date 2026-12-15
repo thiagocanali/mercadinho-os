@@ -2,7 +2,7 @@
 
 A `main` atual é `7ebbb5d` (merge da PR #2 em 11/12/2026). O código integrado inclui domínio monetário/estoque, serviço server-only, adapters PostgreSQL, migrations, FORCE RLS e função transacional de escrita de estoque com papel dedicado. Isso continua sendo uma fundação técnica: não comprova autenticação real, associação confiável de tenant, grants operacionais, RLS hospedada, PDV ou homologação do estabelecimento.
 
-A PR #3 permanece aberta na branch documental. A CI do HEAD original `715efaf` passou nos jobs `validate` e `postgres-smoke`, mas a branch ainda precisa ser reconciliada com a `main` atual e validada novamente. A atualização documental não deve alterar nem aplicar migrations em banco real. O emissor de sessão, a role restrita e os grants precisam de homologação isolada antes de qualquer ativação.
+A PR #3 permanece aberta na branch documental. A CI do HEAD original `715efaf` passou nos jobs `validate` e `postgres-smoke`. Em 15/12, a branch foi reconciliada com a `main` `7ebbb5d` por merge commit de dois pais `71c9d1b`; a comparação confirma `ahead 14 / behind 0`, preservando os sete commits anteriores. A CI do novo HEAD ainda está pendente. A atualização documental não deve alterar nem aplicar migrations em banco real. O emissor de sessão, a role restrita e os grants precisam de homologação isolada antes de qualquer ativação.
 
 > O registro histórico abaixo contém checkpoints de 15/11/2026 e não representa sozinho o estado atual da `main`.
 
