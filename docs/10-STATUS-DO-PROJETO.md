@@ -1,20 +1,49 @@
-## Atualização após a integração da PR #2 — 2026-12-15
+# 10 — Status atual do projeto
 
-A `main` atual é `7ebbb5d` (merge da PR #2 em 11/12/2026). O código integrado inclui domínio monetário/estoque, serviço server-only, adapters PostgreSQL, migrations, FORCE RLS e função transacional de escrita de estoque com papel dedicado. Isso continua sendo uma fundação técnica: não comprova autenticação real, associação confiável de tenant, grants operacionais, RLS hospedada, PDV ou homologação do estabelecimento.
+**Snapshot documental: 2026-12-17.** Este bloco é a referência atual consolidada. Os registros abaixo dele são checkpoints históricos datados; seus resultados descrevem o estado observado em cada momento e não devem ser interpretados como validações atuais.
 
-A PR #3 permanece aberta na branch documental. A CI do HEAD original `715efaf` passou nos jobs `validate` e `postgres-smoke`. Em 15/12, a branch foi reconciliada com a `main` `7ebbb5d` por merge commit de dois pais `71c9d1b`; a comparação confirma `ahead 14 / behind 0`, preservando os sete commits anteriores. A CI do novo HEAD ainda está pendente. A atualização documental não deve alterar nem aplicar migrations em banco real. O emissor de sessão, a role restrita e os grants precisam de homologação isolada antes de qualquer ativação.
+## Estado do repositório e da PR #3
 
-> O registro histórico abaixo contém checkpoints de 15/11/2026 e não representa sozinho o estado atual da `main`.
+- **Repositório:** `thiagocanali/mercadinho-os`.
+- **Branch da PR:** `docs/professional-presentation-20261204`.
+- **HEAD verificado:** `cfe611ff3800e2baac42d9d8b0ad6494e102de62`.
+- **`main` verificada:** `7ebbb5da99d05782fa4b9713918721c0a78fd29a`.
+- **Comparação explícita `main...docs/professional-presentation-20261204`:** 15 commits à frente, 0 atrás; merge-base igual ao SHA atual da `main`.
+- **PR #3:** aberta, em draft, não mesclada; o GitHub reporta `mergeable=true`.
+- **CI do HEAD:** workflow **CI validation**, execução **#115** (run ID `49561466896`), evento `pull_request`, concluída com sucesso no SHA acima. Os jobs `validate` e `postgres-smoke` foram concluídos com sucesso.
+- **Diff da comparação atual com `main`:** seis arquivos: `.github/workflows/docs.yml`, `PROJECT-CONTEXT.md`, `README.md`, `docs/10-STATUS-DO-PROJETO.md`, `nuxt.config.ts` e `package-lock.json`.
 
-## Atualização após a integração da PR #2 — 2026-12-15
+### Divergência de metadados da PR — não reconciliada nesta etapa
 
-A `main` atual é `7ebbb5d` (merge da PR #2 em 11/12/2026). O código integrado inclui domínio monetário/estoque, serviço server-only, adapters PostgreSQL, migrations, FORCE RLS e função transacional de escrita de estoque com papel dedicado. Isso continua sendo uma fundação técnica: não comprova autenticação real, associação confiável de tenant, grants operacionais, RLS hospedada, PDV ou homologação do estabelecimento.
+O endpoint de metadados da PR ainda informa `base_sha=0c5ff132d79d889baed30f170ac5958770144ebc`, 160 commits e 25 arquivos alterados. A comparação explícita da branch com a `main` atual retorna base/merge-base `7ebbb5da99d05782fa4b9713918721c0a78fd29a`, 15 commits à frente, 0 atrás e seis arquivos no diff. Portanto, os metadados apresentados pela PR estão defasados em relação à comparação atual. **Nenhuma atualização da base/metadados foi feita nesta etapa**; a reconciliação permanece pendente de autorização separada.
 
-A PR #3 permanece aberta na branch documental. A CI do HEAD original `715efaf` passou nos jobs `validate` e `postgres-smoke`, mas a branch ainda precisa ser reconciliada com a `main` atual e validada novamente. A atualização documental não deve alterar nem aplicar migrations em banco real. O emissor de sessão, a role restrita e os grants precisam de homologação isolada antes de qualquer ativação.
+### O que a CI comprova — e o que não comprova
 
-> O registro histórico abaixo contém checkpoints de 15/11/2026 e não representa sozinho o estado atual da `main`.
+A execução #115 comprova os checks automatizados do commit indicado: validação documental, instalação e validações Node/Nuxt (incluindo testes, typecheck e build), além dos testes em PostgreSQL 16 efêmero para migrations, movimentações de estoque, concorrência, RLS multi-tenant e papel restrito. Isso é evidência de CI em ambiente descartável, não homologação de banco hospedado, identidade, credenciais ou operação real.
 
-# 10 — Status e fila de execução
+O repositório contém uma fundação técnica de domínio monetário/estoque, serviços server-only, adapters PostgreSQL, migrations, FORCE RLS e função transacional de escrita com papel dedicado. Esses componentes e seus testes **não equivalem a um produto operacional**, nem comprovam PDV em uso, estabelecimento piloto, autenticação completa ou homologação de ponta a ponta.
+
+### Pendências funcionais e de segurança
+
+- **Emissor de sessão/identidade:** não há fluxo completo de cadastro/login nem emissor confiável integrado. O verificador JWT HS256 existente valida tokens recebidos; não os emite.
+- **Sessões:** recuperação, revogação, rotação e ciclo de vida de sessão ainda precisam ser implementados e validados.
+- **API autenticada:** faltam endpoints de produto/estoque integrados a uma identidade confiável e aos controles de segurança necessários.
+- **Grants e role de backend:** a role restrita e seus privilégios precisam de revisão independente e homologação isolada antes de qualquer ativação. Não reutilizar grants de teste em produção sem revisão de privilégio mínimo.
+- **RLS:** há migrations e testes automatizados em PostgreSQL efêmero. Isso não comprova RLS configurada/validada em banco hospedado; `app.tenant_id` não autentica o usuário e deve ser definido apenas por backend confiável.
+- **Banco e migrations:** não houve aplicação de migrations em banco de produção nesta etapa. Qualquer integração futura exige ambiente isolado, credenciais e permissões revisadas.
+- **Piloto/MVP:** descoberta do estabelecimento, critérios de aceite, operação real do PDV/estoque, requisitos fiscais de SC, treinamento e piloto continuam pendentes. Não declarar o produto pronto ou homologado antes dessas evidências.
+
+### Registro consolidado de 15/12/2026
+
+Os dois blocos de atualização de 15/12 que apareciam no início deste arquivo repetiam informações e divergiam sobre a reconciliação da branch e o estado da CI. Foram substituídos por este snapshot verificável. Permanecem como contexto histórico: a integração da PR #2 na `main` `7ebbb5d`, a atualização da branch documental e a validação posterior do HEAD `cfe611f` pela CI #115. O checkpoint de 15/12 não substitui os SHAs, a comparação e os resultados atuais registrados acima.
+
+---
+
+## Histórico e checkpoints anteriores
+
+Os registros seguintes foram preservados como histórico. Datas, SHAs, resultados de CI, estados de branch e filas refletem as consultas e decisões documentadas na época. Quando um checkpoint diz “pendente”, “em execução” ou “não confirmado”, isso não deve ser reinterpretado retroativamente à luz de execuções posteriores.
+
+### Registro legado: status e fila de execução
 
 **Atualizado:** 2026-11-15. **DEFINIDO:** documentação e diretrizes. **PLANEJADO:** implementação do produto. **A VALIDAR:** necessidades do piloto, fiscal e compatibilidade da stack.
 
